@@ -1,0 +1,10 @@
+{
+  "kpis": [
+    {"name": "Total revenue", "column": "revenue", "agg": "sum", "min": null, "max": null, "max_change_pct": 10}
+  ],
+  "drift_columns": ["revenue", "units"],
+  "psi_bins": 10,
+  "psi_warn": 0.1,
+  "psi_alert": 0.25,
+  "max_missing_rate": 0.05
+}

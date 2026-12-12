@@ -1,0 +1,40 @@
+{
+  "language": "en",
+  "title": "<Report title: the answer, not the topic>",
+  "subtitle": "<Scope: data, period>",
+  "author": "<team or person>",
+  "date": "<YYYY-MM-DD>",
+  "executive_summary": "<3-5 sentences: the answer, the size, the main cause, the recommendation>",
+  "findings": [
+    {
+      "title": "<Headline with the number>",
+      "what": "<What happened, with the number and the comparison>",
+      "why": "<Why it matters for the decision>",
+      "action": "<What to do, owner if known>",
+      "evidence": "<Output file / chart that shows it>",
+      "confidence": "High|Medium|Low: <why>"
+    }
+  ],
+  "kpis": [
+    {"name": "<KPI>", "value": 0, "baseline": 0, "unit": "<unit>", "status": "good|warning|bad", "note": ""}
+  ],
+  "tables": [
+    {
+      "name": "<sheet name, max 31 chars>",
+      "title": "<table title>",
+      "source": "output/<file>.csv",
+      "columns": ["<col>", "<col>"],
+      "rename": {"<col>": "<display name>"},
+      "percent_columns": ["<col holding shares 0-1>"],
+      "max_rows": 20,
+      "chart": {"type": "bar|column|line|pie", "x": "<col>", "y": ["<col>"], "title": "<chart title>"}
+    }
+  ],
+  "images": [],
+  "methodology": "<method in plain language>",
+  "assumptions": ["<assumption>"],
+  "limitations": ["<limitation>"],
+  "data_quality": [{"dimension": "Completeness", "status": "good|warning|bad", "note": ""}],
+  "monitoring": [{"metric": "", "threshold": "", "frequency": "", "owner": ""}],
+  "data_sheet": null
+}
