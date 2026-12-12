@@ -1,0 +1,10 @@
+{
+  "steps": [
+    {"op": "strip_whitespace"},
+    {"op": "drop_duplicates"},
+    {"op": "to_datetime", "columns": ["date"], "format": "%d.%m.%Y"},
+    {"op": "replace_values", "column": "city", "mapping": {"Baku": "Bakı", "GƏNCƏ": "Gəncə"}},
+    {"op": "filter", "query": "revenue >= 0"},
+    {"op": "fill_missing", "column": "units", "strategy": "median"}
+  ]
+}

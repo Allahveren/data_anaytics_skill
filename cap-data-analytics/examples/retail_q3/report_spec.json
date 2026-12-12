@@ -1,0 +1,208 @@
+{
+  "language": "az",
+  "title": "Q3 2026: Gəlir düşüşünün səbəbləri",
+  "subtitle": "Mağaza və kateqoriya üzrə diaqnostik analiz (nümunə data)",
+  "author": "Analitika komandası",
+  "date": "2026-10-08",
+  "executive_summary": "Q3-də gəlir Q2 ilə müqayisədə 653,221 AZN (-13.4%) azalıb. Düşüşün 72%-i elektronikadan, 65%-i isə yalnız 3 mağazanın (S07, S02, S05) elektronika bölməsindən gəlir. Bu mağazalarda iyulun ortasından etibarən elektronika günlərin 53–59%-ində stokda olmayıb, Q2-də isə bu problem yox idi. Tövsiyə: Q4 büdcəsini marketinqə deyil, bu üç mağazada elektronika təchizatının bərpasına yönəltmək və stok çatışmazlığını həftəlik izləmək.",
+  "findings": [
+    {
+      "title": "Düşüşün 72%-i elektronikadan gəlir",
+      "what": "Elektronika gəliri Q2-dəki 2,009,023 AZN-dən Q3-də 1,540,765 AZN-ə düşüb (-468,257 AZN). Bu, ümumi düşüşün 72%-idir.",
+      "why": "Problem bütün mağazaya deyil, bir kateqoriyaya aiddir; ümumi endirim və ya marketinq kampaniyası səbəbi aradan qaldırmayacaq.",
+      "action": "Q4 büdcəsinin bölgüsündə elektronikanı ayrıca prioritet kimi götürmək.",
+      "evidence": "Kateqoriya üzrə töhfə cədvəli (output/root_cause/contrib_category.csv)",
+      "confidence": "High: seqmentlərin cəmi ümumi dəyişikliklə tam üst-üstə düşür."
+    },
+    {
+      "title": "3 mağazanın elektronika bölməsi düşüşün 65%-ini yaradır",
+      "what": "S07 (-151,467 AZN), S02 (-149,901 AZN) və S05 (-121,724 AZN) mağazalarında elektronika birlikdə ümumi dəyişikliyin 65%-idir. Digər 29 seqmentin hər biri 2%-dən azdır.",
+      "why": "Problem lokal xarakter daşıyır və tez həll oluna bilər.",
+      "action": "Bu 3 mağazanın müdirləri və təchizat şöbəsi ilə 1 həftə ərzində fəaliyyət planı hazırlamaq.",
+      "evidence": "Mağaza × kateqoriya töhfə cədvəli və qrafiki",
+      "confidence": "High"
+    },
+    {
+      "title": "Ehtimal olunan səbəb stok çatışmazlığıdır",
+      "what": "Q3-də elektronika S02-də günlərin 58.7%-ində, S05-də 55.4%-ində, S07-də 53.3%-ində stokda olmayıb. Q2-də və digər mağazalarda bu göstərici 0%-dir.",
+      "why": "Tələb azalmayıb, mal olmadığı üçün satılmayıb; təchizat bərpa olunarsa gəlirin böyük hissəsi geri qayıda bilər.",
+      "action": "Təchizatçı gecikmələrini aradan qaldırmaq, bu mağazalarda elektronika üçün minimum ehtiyat səviyyəsi təyin etmək.",
+      "evidence": "Mağaza üzrə stok çatışmazlığı cədvəli; mağaza müdirlərinin təsdiqi",
+      "confidence": "Medium: əlaqə güclüdür və müsahibələrlə təsdiqlənib, lakin nəzarət qrupu ilə sınaq aparılmayıb."
+    }
+  ],
+  "kpis": [
+    {
+      "name": "Ümumi gəlir (Q3 vs Q2)",
+      "value": 4231514.2,
+      "baseline": 4884734.8,
+      "unit": "AZN",
+      "status": "bad"
+    },
+    {
+      "name": "Elektronika gəliri",
+      "value": 1540765,
+      "baseline": 2009023,
+      "unit": "AZN",
+      "status": "bad"
+    },
+    {
+      "name": "Satış həcmi (ədəd)",
+      "value": 141742,
+      "baseline": 152814,
+      "unit": "ədəd",
+      "status": "warning"
+    },
+    {
+      "name": "Digər kateqoriyalar",
+      "value": 2690749,
+      "baseline": 2875713,
+      "unit": "AZN",
+      "status": "warning",
+      "note": "Qismən mövsümi azalma"
+    }
+  ],
+  "tables": [
+    {
+      "name": "Aylıq gəlir",
+      "title": "Aylıq gəlir trendi",
+      "source": "output/monthly_revenue.csv",
+      "chart": {
+        "type": "line",
+        "x": "month",
+        "y": [
+          "revenue"
+        ],
+        "title": "Aylıq gəlir, AZN"
+      },
+      "rename": {
+        "month": "Ay",
+        "revenue": "Gəlir, AZN"
+      }
+    },
+    {
+      "name": "Kateqoriya",
+      "title": "Kateqoriya üzrə dəyişiklik (Q3 vs Q2)",
+      "source": "output/root_cause/contrib_category.csv",
+      "columns": [
+        "category",
+        "period_a",
+        "period_b",
+        "change",
+        "share_of_total_change"
+      ],
+      "chart": {
+        "type": "bar",
+        "x": "category",
+        "y": [
+          "change"
+        ],
+        "title": "Gəlir dəyişikliyi, AZN"
+      },
+      "rename": {
+        "category": "Kateqoriya",
+        "period_a": "Q2, AZN",
+        "period_b": "Q3, AZN",
+        "change": "Dəyişiklik, AZN",
+        "share_of_total_change": "Ümumi dəyişikliyin payı"
+      },
+      "percent_columns": [
+        "share_of_total_change"
+      ]
+    },
+    {
+      "name": "Mağaza x kateqoriya",
+      "title": "Ən çox təsir edən 10 seqment",
+      "source": "output/root_cause/contrib_store_x_category.csv",
+      "columns": [
+        "segment",
+        "period_a",
+        "period_b",
+        "change",
+        "share_of_total_change"
+      ],
+      "max_rows": 10,
+      "chart": {
+        "type": "bar",
+        "x": "segment",
+        "y": [
+          "change"
+        ],
+        "title": "Gəlir dəyişikliyi, AZN"
+      },
+      "rename": {
+        "segment": "Mağaza | kateqoriya",
+        "period_a": "Q2, AZN",
+        "period_b": "Q3, AZN",
+        "change": "Dəyişiklik, AZN",
+        "share_of_total_change": "Ümumi dəyişikliyin payı"
+      },
+      "percent_columns": [
+        "share_of_total_change"
+      ]
+    },
+    {
+      "name": "Stok",
+      "title": "Q3-də elektronikada stok çatışmazlığı günlərinin payı (%)",
+      "source": "output/stockout_by_store_q3.csv",
+      "chart": {
+        "type": "column",
+        "x": "store",
+        "y": [
+          "stockout_days_pct"
+        ],
+        "title": "Stok çatışmazlığı günləri, %"
+      },
+      "rename": {
+        "store": "Mağaza",
+        "stockout_days_pct": "Stok çatışmazlığı günləri, %"
+      }
+    }
+  ],
+  "methodology": "Q2 (aprel–iyun) və Q3 (iyul–sentyabr) 2026 gəliri mağaza, kateqoriya və onların kombinasiyası üzrə müqayisə edilib (aditiv dekompozisiya). Gəlir dəyişikliyi həcm və dərəcə (qiymət + kateqoriya qarışığı) effektlərinə ayrılıb. Nəticələr stok datası və mağaza müdirləri ilə yoxlanılıb.",
+  "assumptions": [
+    "POS datası tamdır; mənfi gəlir sətirləri geri qaytarmadır və çıxarılıb.",
+    "Q2 və Q3 müqayisə oluna bilər (eyni mağazalar, mağaza açılışı/bağlanışı yoxdur)."
+  ],
+  "limitations": [
+    "Dekompozisiya düşüşün harada baş verdiyini göstərir; səbəb əlaqəsi nəzarət qrupu ilə sınaqdan keçirilməyib.",
+    "Digər kateqoriyalardakı kiçik azalma mövsümi ola bilər; bunu yoxlamaq üçün ən azı 2 illik data lazımdır.",
+    "Data nümunədir (sintetik)."
+  ],
+  "data_quality": [
+    {
+      "dimension": "Tamlıq",
+      "status": "good",
+      "note": "units sütununda 10 boş xana medianla dolduruldu (0.2%)"
+    },
+    {
+      "dimension": "Unikallıq",
+      "status": "warning",
+      "note": "12 təkrar sətir silindi"
+    },
+    {
+      "dimension": "Etibarlılıq",
+      "status": "warning",
+      "note": "5 mənfi gəlir sətri (geri qaytarma) çıxarıldı"
+    },
+    {
+      "dimension": "Uyğunluq",
+      "status": "good",
+      "note": "Şəhər adlarının variantları birləşdirildi"
+    }
+  ],
+  "monitoring": [
+    {
+      "metric": "Elektronikada stok çatışmazlığı payı",
+      "threshold": "Yaşıl < 2%, Qırmızı > 10%",
+      "frequency": "Həftəlik",
+      "owner": "Təchizat"
+    },
+    {
+      "metric": "Rüblük gəlir dəyişikliyi",
+      "threshold": "Sarı < -5%, Qırmızı < -10%",
+      "frequency": "Aylıq",
+      "owner": "Kommersiya"
+    }
+  ]
+}

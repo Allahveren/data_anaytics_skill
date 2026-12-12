@@ -1,0 +1,63 @@
+{
+  "steps": [
+    {
+      "op": "strip_whitespace"
+    },
+    {
+      "op": "rename",
+      "columns": {
+        "Old name": "new_name"
+      }
+    },
+    {
+      "op": "to_datetime",
+      "columns": [
+        "date"
+      ],
+      "dayfirst": true
+    },
+    {
+      "op": "to_numeric",
+      "columns": [
+        "revenue"
+      ],
+      "decimal": ","
+    },
+    {
+      "op": "replace_values",
+      "column": "city",
+      "mapping": {
+        "Baku": "Bakı",
+        "BAKU": "Bakı"
+      }
+    },
+    {
+      "op": "na_values",
+      "values": [
+        "N/A",
+        "-",
+        "",
+        "null"
+      ]
+    },
+    {
+      "op": "drop_duplicates",
+      "subset": null
+    },
+    {
+      "op": "filter",
+      "query": "revenue >= 0"
+    },
+    {
+      "op": "fill_missing",
+      "column": "units",
+      "strategy": "median"
+    },
+    {
+      "op": "drop_missing",
+      "subset": [
+        "date"
+      ]
+    }
+  ]
+}

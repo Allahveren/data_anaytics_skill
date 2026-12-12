@@ -1,0 +1,8 @@
+{
+  "kpis": [
+    {"name": "Ümumi gəlir", "column": "revenue", "agg": "sum", "max_change_pct": 10},
+    {"name": "Stok çatışmazlığı günlərinin payı", "column": "stockout", "agg": "mean", "max": 0.02}
+  ],
+  "drift_columns": ["revenue", "units", "price", "category"],
+  "psi_bins": 10, "psi_warn": 0.1, "psi_alert": 0.25, "max_missing_rate": 0.05
+}
