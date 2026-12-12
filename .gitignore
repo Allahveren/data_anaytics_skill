@@ -2,4 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
-cap-data-analytics/examples/retail_q3/output/
+skills/cap-data-analytics/examples/retail_q3/output/
+evals/results/
+.cap_validated
