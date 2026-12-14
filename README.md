@@ -6,7 +6,7 @@ Claude üçün data analitika plugin-i. Hər analitika işini **CAP (Certified A
 
 ## Adi Claude-dan nə fərqi var
 
-Adi Claude da fayla baxıb düzgün cavab verə bilir. [Müqayisə testi](evals/AB_RESULTS.md) bunu təsdiqlədi: 6 tələli tapşırığın hamısında hər iki variant düzgün nəticəyə gəldi. Bu plugin-in verdiyi əlavə dəyər bunlardır:
+Adi Claude da fayla baxıb düzgün cavab verə bilir. [Müqayisə testi](evals/AB_RESULTS.md) bunu təsdiqlədi: 7 tələli tapşırığın hamısında hər iki variant düzgün nəticəyə gəldi. Bu plugin-in verdiyi əlavə dəyər bunlardır:
 
 | | Adi Claude | CAP Analytics |
 |---|---|---|
@@ -14,6 +14,8 @@ Adi Claude da fayla baxıb düzgün cavab verə bilir. [Müqayisə testi](evals/
 | Yoxlama | Eyni agent özünü yoxlayır | Ayrıca `cap-reviewer` agenti əsas rəqəmləri yenidən hesablayır, hesabat bundan sonra qurulur |
 | Hesabat qapısı | Yoxdur | Validasiyadan keçməmiş spec ilə Excel/PDF qurmağı hook bloklayır |
 | İz | Cavab söhbətdə qalır | `decision_log.md`, mərhələ sənədləri, validasiya və monitorinq planı |
+| Canlı data | Fayl yükləmək lazımdır | SQL bazası, Google Sheets, URL: yalnız oxuma rejimində, hər sorğu jurnala yazılır |
+| Monitorinq | Yoxdur | Planlaşdırılmış iş: təzə data, KPI həddləri, drift, tarixçə, `ALERT.md` |
 | Dil | Söhbətin dili | Hesabat etiketləri az/en/ru/tr/de daxili, digər dillər tərcümə ilə |
 | Sürət | Daha sürətli | 2–7 dəfə yavaş; qısa suallar üçün sürətli rejim |
 
@@ -39,12 +41,34 @@ Python paketlərini ayrıca quraşdırmaq lazım deyil. İlk işdə Claude `setu
 | `/cap-analytics:audit <qovluq və ya fayl>` | Mövcud analizi CAP-a görə yoxlayır |
 | `/cap-analytics:report` | Validasiyadan sonra Excel/PDF qurur |
 | `/cap-analytics:learn` | Bu işdən dərsləri yaddaşa təklif edir |
+| `/cap-analytics:connect <mənbə>` | SQL bazası, Google Sheet və ya URL qoşur (yalnız oxuma) |
+| `/cap-analytics:monitor init / run / status / explain` | Canlı data üzərində monitorinq işi |
 
 Əmrsiz də işləyir: data faylı əlavə edib sual vermək kifayətdir.
 
 **Alt-agentlər:** `cap-framer` (problem və metriklər), `cap-data-engineer` (profil, təmizləmə), `cap-modeler` (kök səbəb, model), `cap-reviewer` (müstəqil yoxlama).
 
 **Yaddaş:** `memory.py show | add | search`. Layihə yaddaşı `.cap/memory/` qovluğunda, şəxsi yaddaş `~/.cap-analytics/memory/` qovluğundadır. Şifrə və ya token kimi görünən mətn yaddaşa yazılmır.
+
+## Canlı data və monitorinq
+
+```bash
+S=skills/cap-data-analytics/scripts
+# bir dəfə: mənbəni qeyd edin (parol faylda yox, mühit dəyişənində qalır)
+export CAP_DB_URL='postgresql+psycopg://reader:PAROL@host:5432/sales'
+python3 $S/sources.py add sales --kind sql --url-env CAP_DB_URL
+python3 $S/sources.py schema sales
+python3 $S/sources.py query sales --sql-file queries/01_daily.sql --out output/daily.csv
+
+# monitorinq: hər bazar ertəsi 08:00
+python3 $S/monitor_job.py init weekly --source sales --query "SELECT ..." --baseline output/baseline.csv --config monitor_config.json
+python3 $S/monitor_job.py run weekly      # GREEN / AMBER / RED
+python3 $S/monitor_job.py schedule weekly # cron və Windows Task Scheduler sətirləri
+```
+
+- SQLite heç bir əlavə paket tələb etmir. Digər bazalar üçün `sqlalchemy` və bazanın drayveri lazımdır, ətraflı: [data_sources.md](skills/cap-data-analytics/reference/data_sources.md).
+- Yazma əmrləri (INSERT, DELETE, DROP və s.) iki səviyyədə bloklanır: sorğu yoxlaması və bazanın yalnız oxuma sessiyası. Bununla belə, yalnız oxuma hüquqlu istifadəçi ilə qoşulun.
+- Claude-da artıq bazanın və ya Google Drive-ın MCP bağlantısı varsa, skill onu da eyni qaydalarla istifadə edə bilər.
 
 ## Nümunə
 
@@ -59,15 +83,15 @@ bash skills/cap-data-analytics/examples/run_example.sh
 ```
 .claude-plugin/         plugin.json, marketplace.json
 agents/                 4 alt-agent
-commands/               5 əmr
+commands/               7 əmr
 hooks/                  hesabat qapısı (validasiya olmadan Excel/PDF yoxdur)
 skills/cap-data-analytics/
   ├── SKILL.md          iş axını, rejimlər, qaydalar
   ├── reference/        CAP çərçivəsi, mərhələ təlimatları, yoxlama siyahısı
   ├── templates/        mərhələ sənədləri, yaddaş şablonları, konfiqlər
-  ├── scripts/          profil, təmizləmə, EDA, kök səbəb, model, validasiya, Excel/PDF, monitorinq, yaddaş
+  ├── scripts/          profil, təmizləmə, EDA, kök səbəb, model, validasiya, Excel/PDF, monitorinq, yaddaş, data mənbələri
   └── examples/         nümunə data və tam layihə
-evals/                  6 tələli müqayisə tapşırığı və nəticələr
+evals/                  7 tələli müqayisə tapşırığı (biri SQL bazası) və nəticələr
 ```
 
 ## Mənbələr

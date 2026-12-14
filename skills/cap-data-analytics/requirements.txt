@@ -6,3 +6,5 @@ reportlab>=4.0
 scikit-learn>=1.3
 scipy>=1.10
 pillow>=10.0
+# optional, only for database sources other than SQLite (plus your database's driver)
+sqlalchemy>=2.0

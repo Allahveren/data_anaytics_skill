@@ -23,6 +23,7 @@ OPTIONAL = {  # module: (pip name, what needs it)
     "sklearn": ("scikit-learn", "model_baseline.py"),
     "scipy": ("scipy", "statistical tests"),
     "PIL": ("pillow", "images inside Excel reports"),
+    "sqlalchemy": ("sqlalchemy", "sources.py for PostgreSQL / MySQL / SQL Server / other databases (SQLite needs nothing)"),
 }
 
 
