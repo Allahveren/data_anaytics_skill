@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: churn-leakage
+tags: [cap]
+context:
+  scaffold_script: setup.sh

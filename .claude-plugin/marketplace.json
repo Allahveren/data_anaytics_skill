@@ -1,0 +1,12 @@
+{
+  "name": "cap-analytics",
+  "owner": { "name": "Allahveren", "url": "https://github.com/Allahveren" },
+  "description": "CAP-aligned data analytics plugin for Claude Code",
+  "plugins": [
+    {
+      "name": "cap-analytics",
+      "source": "./",
+      "description": "End-to-end data analytics along the INFORMS CAP framework with memory, sub-agents, a review gate and Excel/PDF reports."
+    }
+  ]
+}
