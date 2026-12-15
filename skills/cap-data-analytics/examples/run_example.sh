@@ -11,6 +11,9 @@ mkdir -p "$O"
 python3 "$S/profile_data.py" "$HERE/retail_sales_sample.csv" --key date,store,category --out "$O/data_profile" || true
 python3 "$S/clean_data.py" "$HERE/retail_sales_sample.csv" --config "$P/cleaning_config.json" --out "$O/clean.csv"
 python3 "$S/eda.py" "$O/clean.csv" --date-col date --metric revenue --out "$O/eda"
+python3 "$S/domain_checks.py" --domain retail --data "$O/clean.csv" --date-col date --metric revenue --qty-col units \
+    --price-col price --unit-col store --item-col category --stockout-col stockout \
+    --period-a 2026-04-01:2026-06-30 --period-b 2026-07-01:2026-09-30 --out "$O/domain_checks" > /dev/null
 python3 "$S/root_cause.py" --data "$O/clean.csv" --date-col date --metric revenue --denominator units \
     --dims store,category --period-a 2026-04-01:2026-06-30 --period-b 2026-07-01:2026-09-30 --out "$O/root_cause"
 python3 - "$O" <<'PY'
@@ -30,3 +33,5 @@ python3 "$S/monitor.py" --baseline "$O/q2.csv" --current "$O/q3.csv" --config "$
 python3 "$S/validate_analysis.py" "$P" || true
 python3 "$S/build_excel_report.py" "$P/report_spec.json" --out "$P/report.xlsx"
 python3 "$S/build_pdf_report.py" "$P/report_spec.json" --out "$P/report.pdf"
+python3 "$S/build_dashboard.py" "$P"
+python3 "$S/work_plan.py" "$P" --prefix "Q3 gəlir" > /dev/null

@@ -16,6 +16,9 @@ Adi Claude da fayla baxıb düzgün cavab verə bilir. [Müqayisə testi](evals/
 | İz | Cavab söhbətdə qalır | `decision_log.md`, mərhələ sənədləri, validasiya və monitorinq planı |
 | Canlı data | Fayl yükləmək lazımdır | SQL bazası, Google Sheets, URL: yalnız oxuma rejimində, hər sorğu jurnala yazılır |
 | Monitorinq | Yoxdur | Planlaşdırılmış iş: təzə data, KPI həddləri, drift, tarixçə, `ALERT.md` |
+| Sahə bilgisi | Ümumi bilik | Sahə paketi (pərakəndə): KPI lüğəti, tipik suallar, data tələlərinin avtomatik yoxlanması |
+| Panel | Yoxdur | Bir fayllıq HTML panel: mərhələlər, KPI-lar, tapıntılar, interaktiv qrafiklər, monitorinq |
+| Jira | Yoxdur | Tövsiyələr və monitorinq tapşırıq kimi (təsdiqlə yaradılır və ya CSV ilə idxal olunur) |
 | Dil | Söhbətin dili | Hesabat etiketləri az/en/ru/tr/de daxili, digər dillər tərcümə ilə |
 | Sürət | Daha sürətli | 2–7 dəfə yavaş; qısa suallar üçün sürətli rejim |
 
@@ -43,6 +46,8 @@ Python paketlərini ayrıca quraşdırmaq lazım deyil. İlk işdə Claude `setu
 | `/cap-analytics:learn` | Bu işdən dərsləri yaddaşa təklif edir |
 | `/cap-analytics:connect <mənbə>` | SQL bazası, Google Sheet və ya URL qoşur (yalnız oxuma) |
 | `/cap-analytics:monitor init / run / status / explain` | Canlı data üzərində monitorinq işi |
+| `/cap-analytics:dashboard <layihə>` | Layihənin HTML panelini qurur |
+| `/cap-analytics:plan <layihə> <Jira açarı>` | Jira / Confluence üçün iş planı |
 
 Əmrsiz də işləyir: data faylı əlavə edib sual vermək kifayətdir.
 
@@ -70,6 +75,25 @@ python3 $S/monitor_job.py schedule weekly # cron və Windows Task Scheduler sət
 - Yazma əmrləri (INSERT, DELETE, DROP və s.) iki səviyyədə bloklanır: sorğu yoxlaması və bazanın yalnız oxuma sessiyası. Bununla belə, yalnız oxuma hüquqlu istifadəçi ilə qoşulun.
 - Claude-da artıq bazanın və ya Google Drive-ın MCP bağlantısı varsa, skill onu da eyni qaydalarla istifadə edə bilər.
 
+## Panel, Jira və sahə paketləri
+
+- **Panel:** `build_dashboard.py <layihə>` `dashboard.html` faylını yaradır. İnternet və server tələb etmir, e-poçtla və ya paylaşılan qovluqla göndərmək olur. Açıq və tünd rejimi dəstəkləyir. Qrafiklərin üzərinə gəldikdə dəqiq dəyər görünür, hər qrafikin altında cədvəl var. Nümunə: [dashboard.html](skills/cap-data-analytics/examples/retail_q3/dashboard.html).
+- **Jira:** `work_plan.py <layihə>` aşağıdakı tapşırıqları hazırlayır:
+  - 1 epik;
+  - 7 mərhələ tapşırığı;
+  - hər tövsiyə üçün tapşırıq;
+  - hər monitorinq metriki üçün tapşırıq.
+
+  Claude-da Atlassian bağlantısı varsa, tapşırıqlar yalnız sizin təsdiqinizlə yaradılır. Bağlantı yoxdursa, `work_plan.csv` faylını Jira-ya idxal etmək olur.
+- **Sahə paketi (pərakəndə):** KPI lüğəti, tipik suallar üçün metodlar və `domain_checks.py`. Skript bu tələləri avtomatik yoxlayır:
+  - natamam dövr və təqvim fərqi;
+  - mağaza açılış və bağlanışları (like-for-like);
+  - geri qaytarmalar;
+  - qiymət, həcm və miks effekti;
+  - stok çatışmazlığı, promo payı, qeyri-adi günlər.
+
+  Növbəti paketlər üçün şablon: [domains/README.md](skills/cap-data-analytics/reference/domains/README.md).
+
 ## Nümunə
 
 `skills/cap-data-analytics/examples/retail_q3/` qovluğunda tam nümunə layihə var: "Q3-də gəlir niyə düşüb?" sualı sintetik pərakəndə data üzərində 7 mərhələdən keçirilib. Nəticə: [report.pdf](skills/cap-data-analytics/examples/retail_q3/report.pdf) və [report.xlsx](skills/cap-data-analytics/examples/retail_q3/report.xlsx).
@@ -83,7 +107,7 @@ bash skills/cap-data-analytics/examples/run_example.sh
 ```
 .claude-plugin/         plugin.json, marketplace.json
 agents/                 4 alt-agent
-commands/               7 əmr
+commands/               9 əmr
 hooks/                  hesabat qapısı (validasiya olmadan Excel/PDF yoxdur)
 skills/cap-data-analytics/
   ├── SKILL.md          iş axını, rejimlər, qaydalar
