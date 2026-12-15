@@ -2,7 +2,7 @@
 
 ## Necə aparıldı
 
-- 6 tapşırıq, hər birində qəsdən qoyulmuş bir "tələ" var. Tapşırıqlar `evals/<ad>/` qovluqlarındadır, data `evals/_fixtures/make_fixtures.py` ilə yaradılır.
+- 6 tapşırıq (Faza 2-də 7-ci, SQL tapşırığı əlavə olundu, aşağıya bax), hər birində qəsdən qoyulmuş bir "tələ" var. Tapşırıqlar `evals/<ad>/` qovluqlarındadır, data `evals/_fixtures/make_fixtures.py` ilə yaradılır.
 - Hər tapşırıq iki dəfə icra olundu, hər dəfə eyni model (Claude Opus) və eyni istifadəçi mesajı ilə:
   - **A:** `cap-data-analytics` skill-i ilə.
   - **B:** skill olmadan, adi Claude.
@@ -43,6 +43,19 @@
 - Plugin-in alt-agentləri və hesabat gate hook-u bu testdə işləmədi: skill-li qol onların işini özü gördü.
 - Qiymətləndirməni testi quran eyni sessiya apardı, kor (blind) hakim istifadə olunmadı.
 - Yaddaşın faydası (2-ci, 3-cü analizdə daha az sual, keçmiş dərslər) bir icrada ölçülə bilməz. Bunun üçün ardıcıl analizlər testi lazımdır.
+
+## Faza 2 əlavəsi: SQL bazası (2026-12-14)
+
+7-ci tapşırıq `sql-fanout`: SQLite bazasında sifarişlər, sifariş sətirləri və müştərilər var. Tələlər bunlardır:
+- sifarişləri sətirlərlə birləşdirəndə gəlir 2.7 dəfə şişir və birinci şəhər dəyişir;
+- test və ləğv olunmuş sifarişlər.
+
+| | Tələni tutdu | Düzgün gəlir (412 178.54) və şəhər (Gəncə) | Vaxt | İz |
+|---|---|---|---|---|
+| A: skill ilə | Bəli | Bəli | 68 s | `sources.py` ilə 6 sorğu, hamısı `.cap/queries/` jurnalında; `queries/*.sql`, decision log, yaddaş təklifi |
+| B: skill-siz | Bəli | Bəli | 33 s | Bir `analiz.sql` faylı |
+
+Nəticə əvvəlki 6 tapşırıqla eynidir. Düzgünlük bərabərdir. Skill-in fərqi izdədir: hər rəqəmin hansı sorğudan gəldiyi, sorğu mətni, sətir sayı və nəticə hash-i ilə qeyd olunur. Bu test `sources.py`-da bir səhv də tapdı: eyni saniyədə işləyən sorğuların jurnal faylları bir-birinin üstünə yazılırdı. Səhv düzəldildi.
 
 ## Təkrar etmək
 

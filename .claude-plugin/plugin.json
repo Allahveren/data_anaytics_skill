@@ -1,11 +1,25 @@
 {
   "name": "cap-analytics",
   "displayName": "CAP Analytics",
-  "version": "0.2.0",
-  "description": "End-to-end data analytics along the INFORMS CAP framework: smart intake, memory of your metrics and data traps, specialist sub-agents, an independent reviewer, a validation gate, and Excel/PDF reports in your language.",
-  "author": { "name": "Allahveren", "url": "https://github.com/Allahveren" },
+  "version": "0.3.0",
+  "description": "End-to-end data analytics along the INFORMS CAP framework: smart intake, memory of your metrics and data traps, specialist sub-agents, an independent reviewer, a validation gate, read-only live sources (SQL databases, Google Sheets) with scheduled monitoring, and Excel/PDF reports in your language.",
+  "author": {
+    "name": "Allahveren",
+    "url": "https://github.com/Allahveren"
+  },
   "repository": "https://github.com/Allahveren/data_anaytics_skill",
   "homepage": "https://github.com/Allahveren/data_anaytics_skill",
   "license": "MIT",
-  "keywords": ["analytics", "data-analysis", "cap", "informs", "excel", "pdf", "reporting", "kpi"]
+  "keywords": [
+    "analytics",
+    "data-analysis",
+    "cap",
+    "informs",
+    "excel",
+    "pdf",
+    "reporting",
+    "kpi",
+    "sql",
+    "monitoring"
+  ]
 }

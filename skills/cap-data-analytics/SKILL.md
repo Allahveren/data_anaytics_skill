@@ -13,6 +13,7 @@ What it adds over a plain "here is a file, analyse it":
 2. **Memory.** It reads what it already knows about this organization (metric definitions, data traps, past mistakes, preferences) and adds what it learns, so the tenth analysis is better than the first.
 3. **Independent review.** Before anything is delivered, a reviewer checks the work with fresh eyes; in the plugin a hook blocks the report builders until validation passes.
 4. **Traceable deliverables.** Every number in the report comes from code that ran, with a decision log and a re-runnable project folder.
+5. **Live sources and monitoring.** It reads databases and Google Sheets directly (read-only, every query logged), and turns Stage 7 into a monitoring job that re-pulls fresh data on a schedule and raises an alert.
 
 All scripts named below live in `scripts/` next to this file. Run them by that path and write outputs into the project folder, never into the skill folder.
 
@@ -82,11 +83,12 @@ Read a stage's reference file when you enter the stage, not before.
 Stage specifics:
 
 - **Stage 1–2:** use smart intake (§2). Reuse metric definitions from memory and say so. Always establish a baseline.
+- **Stage 3, live sources:** if the data lives in a database, Google Sheet or URL, read `reference/data_sources.md`, register the source once with `sources.py add` (credentials stay in an environment variable, never in chat or files), look at `sources.py schema`, and pull with `sources.py query` / `pull` into `<project>/output/`. Aggregate in SQL where possible. Every pull is logged in `.cap/queries/`; cite the logged query file for each number taken from a database. If a database MCP connector is already connected in this session, you may use it instead, under the same read-only rules, and save the SQL you ran into the project.
 - **Stage 3:** `profile_data.py <file> --out <project>/output/data_profile` (add `--key` for key columns, `--sheet` for Excel); for SQL, profile with queries from the reference. Propose cleaning, get approval, apply with `clean_data.py --config cleaning.json` (logged). EDA with `eda.py`. Check memory for known traps of this source.
 - **Stage 4:** prefer the simplest method that answers the question; record rejected options.
 - **Stage 5:** always a baseline first. Diagnostic questions: `root_cause.py` (decomposition by dimensions, volume/rate split). Predictive: `model_baseline.py` (baseline + 2 models, proper split, leakage hints, permutation importance). Findings use the shape in §6 with a confidence level.
 - **Stage 6:** (1) reviewer pass, fix what it finds; (2) `validate_analysis.py <project>` until no blocking issues (this writes the stamp the report gate checks); (3) ask Excel, PDF or both (no Word); (4) copy `templates/report_spec.json`, fill it, then `build_excel_report.py report_spec.json --out report.xlsx` and/or `build_pdf_report.py report_spec.json --out report.pdf`. If the spec changes, validate again.
-- **Stage 7:** thresholds, owner, frequency; `monitor.py --baseline <old> --current <new> --config monitor_config.json`.
+- **Stage 7:** thresholds, owner, frequency; `monitor.py --baseline <old> --current <new> --config monitor_config.json` for a one-off check. When the source is live, offer a **monitoring job**: `monitor_job.py init <name> --source <s> --query "<sql>" --baseline <frozen extract> --config monitor_config.json`, run it once, then `monitor_job.py schedule <name>` prints cron / Task Scheduler lines (the job needs no Claude session). `monitor_job.py status` shows the trend; an `ALERT.md` appears on AMBER/RED. When asked about an alert, read it, check whether the change is a data issue or a real business change, and follow `07_monitoring_plan.md`.
 
 ## 6. Writing findings
 
@@ -128,6 +130,8 @@ Python 3.9+; `requirements.txt` lists packages; `setup_check.py` checks them. Al
 | `build_excel_report.py` | 6 | Excel deliverable with native, editable charts |
 | `build_pdf_report.py` | 6 | PDF deliverable with Unicode fonts |
 | `monitor.py` | 7 | KPI thresholds and PSI drift on new data |
+| `sources.py` | 3, 7 | Register databases / Google Sheets / URLs; read-only queries; schema; pull log |
+| `monitor_job.py` | 7 | Scheduled monitoring from a live source: history, alerts, cron lines |
 
 ## 9. Audit mode
 

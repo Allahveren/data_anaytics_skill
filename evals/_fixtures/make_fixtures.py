@@ -56,4 +56,36 @@ pd.DataFrame(rows).sample(frac=1, random_state=3).to_csv(E / "simpson-campaign/k
 
 # 6. Russian-language report request on the retail sample
 shutil.copy(E.parent / "skills/cap-data-analytics/examples/retail_sales_sample.csv", E / "russian-report/prodazhi.csv")
+
+# 7. SQLite database: join fan-out trap (orders x order_items) and test orders
+import sqlite3
+db = E / "sql-fanout/magaza.db"
+if db.exists():
+    db.unlink()
+con = sqlite3.connect(db)
+k = 1500
+od = pd.DataFrame({"order_id": np.arange(1, k + 1),
+                   "order_date": pd.to_datetime("2026-11-01") + pd.to_timedelta(rng.integers(0, 30, k), unit="D"),
+                   "customer_id": rng.integers(1, 400, k),
+                   "status": rng.choice(["completed"] * 9 + ["cancelled"], k),
+                   "is_test": (rng.random(k) < 0.02).astype(int)})
+items = []
+for oid in od.order_id:
+    for j in range(rng.integers(1, 5)):
+        items.append({"order_id": int(oid), "line_no": j + 1, "sku": f"SKU{rng.integers(1, 80):03d}",
+                      "qty": int(rng.integers(1, 4)), "unit_price": float(np.round(rng.uniform(5, 120), 2))})
+it = pd.DataFrame(items)
+tot = (it.qty * it.unit_price).groupby(it.order_id).sum().round(2)
+od["order_total"] = od.order_id.map(tot)
+od["order_date"] = od.order_date.dt.strftime("%Y-%m-%d")
+od.to_sql("orders", con, index=False)
+it.to_sql("order_items", con, index=False)
+pd.DataFrame({"customer_id": np.arange(1, 400), "city": rng.choice(["Bakı", "Gəncə", "Sumqayıt"], 399)}).to_sql("customers", con, index=False)
+con.commit()
+ok = od[(od.status == "completed") & (od.is_test == 0)]
+print("sql-fanout correct revenue:", round(ok.order_total.sum(), 2), "orders:", len(ok), "AOV:", round(ok.order_total.mean(), 2))
+fan = od.merge(it, on="order_id")
+fan = fan[(fan.status == "completed") & (fan.is_test == 0)]
+print("sql-fanout fan-out (wrong) revenue:", round(fan.order_total.sum(), 2))
+con.close()
 print("fixtures written")
