@@ -72,7 +72,8 @@ def main() -> int:
         elif k.get("max_change_pct") is not None and abs(ch) > k["max_change_pct"]:
             status = "AMBER"
         level = max(level, {"GREEN": 0, "AMBER": 1, "RED": 2}[status])
-        rows.append((f"KPI {k['name']}", f"{agg}({col})", f"{bv:,.2f} -> {cv:,.2f} ({ch:+.1f}%)", status))
+        ch_txt = f"{ch:+.1f}%" if bv else "n/a"
+        rows.append((f"KPI {k['name']}", f"{agg}({col})", f"{bv:,.2f} -> {cv:,.2f} ({ch_txt})", status))
 
     for c in cfg.get("drift_columns", []):
         if c not in base or c not in cur:

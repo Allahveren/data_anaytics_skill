@@ -1,0 +1,168 @@
+{
+  "generated": "2026-12-15T04:27:46",
+  "project_key": null,
+  "language": "az",
+  "project_folder": "retail_q3",
+  "issues": [
+    {
+      "ref": "E1",
+      "type": "Epic",
+      "summary": "Q3 gəlir",
+      "description": "Q3-də gəlir Q2 ilə müqayisədə 653,221 AZN (-13.4%) azalıb. Düşüşün 72%-i elektronikadan, 65%-i isə yalnız 3 mağazanın (S07, S02, S05) elektronika bölməsindən gəlir. Bu mağazalarda iyulun ortasından etibarən elektronika günlərin 53–59%-ində stokda olmayıb, Q2-də isə bu problem yox idi. Tövsiyə: Q4 büdcəsini marketinqə deyil, bu üç mağazada elektronika təchizatının bərpasına yönəltmək və stok çatışmazlığını həftəlik izləmək.\n\nLayihə qovluğu: retail_q3/",
+      "labels": [
+        "cap-analytics"
+      ],
+      "status": "In Progress"
+    },
+    {
+      "ref": "S1",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Mərhələ 1: Biznes problemi",
+      "description": "CAP 1.1-1.6. Sənəd: 01_problem_statement.md",
+      "labels": [
+        "cap-analytics",
+        "cap-stage-1"
+      ],
+      "status": "Done"
+    },
+    {
+      "ref": "S2",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Mərhələ 2: Analitik çərçivə",
+      "description": "CAP 2.1-2.7. Sənəd: 02_analytics_framing.md",
+      "labels": [
+        "cap-analytics",
+        "cap-stage-2"
+      ],
+      "status": "Done"
+    },
+    {
+      "ref": "S3",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Mərhələ 3: Data",
+      "description": "CAP 3.1-3.8. Sənəd: 03_data_report.md",
+      "labels": [
+        "cap-analytics",
+        "cap-stage-3"
+      ],
+      "status": "Done"
+    },
+    {
+      "ref": "S4",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Mərhələ 4: Metodologiya",
+      "description": "CAP 4.1-4.4. Sənəd: 04_methodology.md",
+      "labels": [
+        "cap-analytics",
+        "cap-stage-4"
+      ],
+      "status": "Done"
+    },
+    {
+      "ref": "S5",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Mərhələ 5: Analiz / model",
+      "description": "CAP 5.1-5.4. Sənəd: 05_model_report.md",
+      "labels": [
+        "cap-analytics",
+        "cap-stage-5"
+      ],
+      "status": "Done"
+    },
+    {
+      "ref": "S6",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Mərhələ 6: Validasiya və hesabat",
+      "description": "CAP 6.1-6.4. Sənəd: 06_validation_report.md",
+      "labels": [
+        "cap-analytics",
+        "cap-stage-6"
+      ],
+      "status": "Done"
+    },
+    {
+      "ref": "S7",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Mərhələ 7: Monitorinq",
+      "description": "CAP 7.1-7.6. Sənəd: 07_monitoring_plan.md",
+      "labels": [
+        "cap-analytics",
+        "cap-stage-7"
+      ],
+      "status": "Done"
+    },
+    {
+      "ref": "A1",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Tədbir 1: Q4 büdcəsinin bölgüsündə elektronikanı ayrıca prioritet kimi götürmək.",
+      "description": "Tapıntı: Düşüşün 72%-i elektronikadan gəlir\nElektronika gəliri Q2-dəki 2,009,023 AZN-dən Q3-də 1,540,765 AZN-ə düşüb (-468,257 AZN). Bu, ümumi düşüşün 72%-idir.\n\nTədbir: Q4 büdcəsinin bölgüsündə elektronikanı ayrıca prioritet kimi götürmək.\nSübut: Kateqoriya üzrə töhfə cədvəli (output/root_cause/contrib_category.csv)\nEtibarlılıq: High: seqmentlərin cəmi ümumi dəyişikliklə tam üst-üstə düşür.",
+      "labels": [
+        "cap-analytics",
+        "cap-action"
+      ],
+      "status": "To Do",
+      "owner_text": ""
+    },
+    {
+      "ref": "A2",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Tədbir 2: Bu 3 mağazanın müdirləri və təchizat şöbəsi ilə 1 həftə ərzində fəaliyyət planı hazırlamaq.",
+      "description": "Tapıntı: 3 mağazanın elektronika bölməsi düşüşün 65%-ini yaradır\nS07 (-151,467 AZN), S02 (-149,901 AZN) və S05 (-121,724 AZN) mağazalarında elektronika birlikdə ümumi dəyişikliyin 65%-idir. Digər 29 seqmentin hər biri 2%-dən azdır.\n\nTədbir: Bu 3 mağazanın müdirləri və təchizat şöbəsi ilə 1 həftə ərzində fəaliyyət planı hazırlamaq.\nSübut: Mağaza × kateqoriya töhfə cədvəli və qrafiki\nEtibarlılıq: High",
+      "labels": [
+        "cap-analytics",
+        "cap-action"
+      ],
+      "status": "To Do",
+      "owner_text": ""
+    },
+    {
+      "ref": "A3",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Tədbir 3: Təchizatçı gecikmələrini aradan qaldırmaq, bu mağazalarda elektronika üçün minimum ehtiyat səviyyəsi təyin etmək.",
+      "description": "Tapıntı: Ehtimal olunan səbəb stok çatışmazlığıdır\nQ3-də elektronika S02-də günlərin 58.7%-ində, S05-də 55.4%-ində, S07-də 53.3%-ində stokda olmayıb. Q2-də və digər mağazalarda bu göstərici 0%-dir.\n\nTədbir: Təchizatçı gecikmələrini aradan qaldırmaq, bu mağazalarda elektronika üçün minimum ehtiyat səviyyəsi təyin etmək.\nSübut: Mağaza üzrə stok çatışmazlığı cədvəli; mağaza müdirlərinin təsdiqi\nEtibarlılıq: Medium: əlaqə güclüdür və müsahibələrlə təsdiqlənib, lakin nəzarət qrupu ilə sınaq aparılmayıb.",
+      "labels": [
+        "cap-analytics",
+        "cap-action"
+      ],
+      "status": "To Do",
+      "owner_text": ""
+    },
+    {
+      "ref": "M1",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Monitorinq: Elektronikada stok çatışmazlığı payı",
+      "description": "Hədd: Yaşıl < 2%, Qırmızı > 10%\nTezlik: Həftəlik\nMəsul: Təchizat\nCAP 7.1. Sənəd: 07_monitoring_plan.md",
+      "labels": [
+        "cap-analytics",
+        "cap-monitoring"
+      ],
+      "status": "To Do",
+      "owner_text": "Təchizat"
+    },
+    {
+      "ref": "M2",
+      "type": "Task",
+      "parent": "E1",
+      "summary": "[Q3 gəlir] Monitorinq: Rüblük gəlir dəyişikliyi",
+      "description": "Hədd: Sarı < -5%, Qırmızı < -10%\nTezlik: Aylıq\nMəsul: Kommersiya\nCAP 7.1. Sənəd: 07_monitoring_plan.md",
+      "labels": [
+        "cap-analytics",
+        "cap-monitoring"
+      ],
+      "status": "To Do",
+      "owner_text": "Kommersiya"
+    }
+  ],
+  "created": {}
+}

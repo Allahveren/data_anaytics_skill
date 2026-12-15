@@ -1,0 +1,10 @@
+{
+  "kpis": [
+    {"name": "Revenue", "column": "revenue", "agg": "sum", "max_change_pct": 10},
+    {"name": "Average order value", "column": "order_value", "agg": "mean", "max_change_pct": 8},
+    {"name": "Stock-out rate", "column": "stockout", "agg": "mean", "max": 0.03},
+    {"name": "Return rate", "column": "is_return", "agg": "mean", "max": 0.08}
+  ],
+  "drift_columns": ["price", "category", "store", "channel"],
+  "psi_bins": 10, "psi_warn": 0.1, "psi_alert": 0.25, "max_missing_rate": 0.02
+}
